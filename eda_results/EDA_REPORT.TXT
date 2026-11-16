@@ -1,0 +1,64 @@
+PROJECT:
+AI-Based Supply Chain Optimization Using Machine Learning
+
+STAGE 4:
+EXPLORATORY DATA ANALYSIS
+
+DATASET:
+Store Item Demand Forecasting Dataset
+
+TOTAL RECORDS:
+898000
+
+TOTAL STORES:
+10
+
+TOTAL PRODUCTS:
+50
+
+ANALYSIS PERFORMED:
+
+1. Descriptive Statistical Analysis
+2. Product-wise Sales Analysis
+3. Store-wise Sales Analysis
+4. Monthly Sales Trend
+5. Yearly Sales Trend
+6. Daily Sales Trend
+7. Weekday and Weekend Analysis
+8. Sales Distribution Analysis
+9. Correlation Analysis
+
+KEY FINDINGS:
+
+Highest-selling product:
+Item 15  -  1592559
+
+
+Lowest-selling product:
+Item 5  -  332219
+
+
+Highest-selling store:
+Store 2
+
+Lowest-selling store:
+Store 7
+
+Highest average sales day type:
+Awaiting weekday / weekend result
+
+Important sales patterns:
+The product-wise sales analysis shows that demand varies significantly across products. Product 15 recorded the highest total sales, while Product 5 recorded the lowest. This indicates that some products have substantially higher demand than others, which should be considered during inventory planning and demand forecasting.
+
+The store-wise analysis indicates that Store 2 has the highest total sales, whereas Store 7 has the lowest. This suggests that demand varies between store locations. Store-level demand patterns can help businesses allocate inventory more effectively and improve supply chain planning.
+
+The monthly sales analysis indicates noticeable variations in demand throughout the year. July recorded the highest total sales, while January recorded the lowest. Sales increased during the first seven months and generally declined afterward. These variations suggest possible seasonal demand patterns that should be considered when developing demand forecasting models.
+
+CONCLUSION:
+
+The exploratory data analysis provides
+insights into historical sales patterns,
+product demand, store performance and
+temporal variations. These findings will
+be used to develop machine learning-based
+demand forecasting models.

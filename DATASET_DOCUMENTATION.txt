@@ -1,0 +1,78 @@
+
+PROJECT: AI-Based Supply Chain Optimization Using Machine Learning
+
+DATASET NAME:
+Store Item Demand Forecasting Dataset
+
+SOURCE:
+Kaggle - Store Item Demand Forecasting Challenge
+
+DATASET FILE:
+prepared_data/supply_chain_data.csv
+
+ORIGINAL FILE:
+dataset/train.csv
+
+DATASET DIMENSIONS:
+913000 rows and 4 columns
+
+DATE RANGE:
+2013-01-01 to 2017-12-31
+
+NUMBER OF STORES:
+10
+
+NUMBER OF PRODUCTS:
+50
+
+COLUMN DETAILS:
+
+1. date
+   Description: Date of sales.
+   Data type: Datetime
+
+2. store
+   Description: Store identification number.
+   Data type: Integer
+
+3. item
+   Description: Product identification number.
+   Data type: Integer
+
+4. sales
+   Description: Number of units sold.
+   Data type: Integer
+
+DATA QUALITY RESULTS:
+
+Missing values: 0
+Duplicate records: 0
+Negative sales records: 0
+Zero sales records: 1
+Invalid dates: 0
+Unique date-store-item combinations: 913000
+
+TOTAL UNITS SOLD:
+47704512
+
+AVERAGE SALES PER RECORD:
+52.25
+
+HIGHEST-SELLING PRODUCT:
+Product ID 15
+
+TOTAL SALES OF PRODUCT 15:
+1607442 units
+
+PROJECT APPLICATION:
+
+The dataset will be used for historical demand analysis,
+machine learning-based demand forecasting and supply
+chain optimization.
+
+LIMITATION:
+
+The dataset contains historical sales information.
+It does not contain actual inventory levels or supplier
+lead times. These will need to be introduced separately
+for inventory optimization.
