@@ -130,22 +130,39 @@ Random Forest test results:
 ## 8. Repository Structure
 
 ```text
+## 8. Repository Structure
+
+```text
 AI-Based-Supply-Chain-Optimization/
+│
+├── STAGE-2_DATASET_UNDERSTANDING/
+│   ├── inspect_dataset.py
+│   ├── understand_dataset.py
+│   ├── check_dataset_quality.py
+│   └── prepare_dataset.py
+│
+├── STAGE-3_DATA_PREPROCESSING/
+│   ├── preprocess_data.py
+│   └── verify_processed_data.py
+│
+├── STAGE-4_EXPLORATORY_DATA_ANALYSIS/
+│   └── eda_analysis.py
+│
+├── STAGE-5_MODEL_TRAINING/
+│   ├── train_random_forest.py
+│   └── train_xgboost.py
 │
 ├── eda_results/
 ├── models/
-├── stage4_eda/
-├── stage5_models/
+├── dataset/
+├── prepared_data/
+├── processed_data/
 │
 ├── .gitignore
+├── README.md
 ├── DATASET_DOCUMENTATION.txt
-├── INTEGRATION_README.txt
-├── check_dataset_quality.py
-├── inspect_dataset.py
-├── prepare_dataset.py
-├── preprocess_data.py
-├── understand_dataset.py
-└── verify_processed_data.py
+└── INTEGRATION_README.txt
+```
 ```
 
 ## 9. Installation and Setup
