@@ -1,8 +1,14 @@
+from pathlib import Path
 import pandas as pd
 
+# Locate the main project folder
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 # STEP 1: Load the final processed dataset
+DATA_PATH = BASE_DIR / "processed_data" / "processed_supply_chain_data.csv"
+
 df = pd.read_csv(
-    "processed_data/processed_supply_chain_data.csv",
+    DATA_PATH,
     parse_dates=["date"]
 )
 
@@ -49,8 +55,6 @@ print("Start date:", df["date"].min())
 print("End date:", df["date"].max())
 
 # STEP 9: Final verification
-print("\n7. FINAL VERIFICATION")
-
 if (
     df.shape == (898000, 17)
     and df.isnull().sum().sum() == 0

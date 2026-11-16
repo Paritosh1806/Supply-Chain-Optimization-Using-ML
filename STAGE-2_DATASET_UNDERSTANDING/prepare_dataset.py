@@ -1,8 +1,12 @@
-
+from pathlib import Path
 import pandas as pd
 
+# Locate the main project folder
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 # Load original dataset
-df = pd.read_csv("dataset/train.csv")
+DATA_PATH = BASE_DIR / "dataset" / "train.csv"
+df = pd.read_csv(DATA_PATH)
 
 # Select required columns
 df = df[["date", "store", "item", "sales"]]
@@ -18,15 +22,13 @@ df = df.sort_values(
 # Reset row numbering
 df = df.reset_index(drop=True)
 
-# Create a prepared dataset folder
-import os
-os.makedirs("prepared_data", exist_ok=True)
+# Create prepared dataset folder
+OUTPUT_DIR = BASE_DIR / "prepared_data"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Save prepared dataset
-df.to_csv(
-    "prepared_data/supply_chain_data.csv",
-    index=False
-)
+OUTPUT_PATH = OUTPUT_DIR / "supply_chain_data.csv"
+df.to_csv(OUTPUT_PATH, index=False)
 
 print("\nPREPARED DATASET CREATED SUCCESSFULLY!")
 
@@ -40,4 +42,4 @@ print("\nDATA TYPES:")
 print(df.dtypes)
 
 print("\nSAVED FILE:")
-print("prepared_data/supply_chain_data.csv")
+print(OUTPUT_PATH)

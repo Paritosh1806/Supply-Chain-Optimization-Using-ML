@@ -1,8 +1,13 @@
 
+from pathlib import Path
 import pandas as pd
 
-# Load the dataset
-df = pd.read_csv("dataset/train.csv")
+# Locate the main project folder
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load the original dataset
+DATA_PATH = BASE_DIR / "dataset" / "train.csv"
+df = pd.read_csv(DATA_PATH)
 
 # Display first 5 records
 print("\nFIRST 5 ROWS:")
@@ -23,3 +28,4 @@ print(df.dtypes)
 # Display basic information
 print("\nDATASET INFORMATION:")
 df.info()
+
