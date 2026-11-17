@@ -1,0 +1,10 @@
+{
+  "validation_period": "2016-01-01 to 2016-12-31",
+  "test_period": "2017-01-01 to 2017-12-31",
+  "validation_mae_selected_model": "XGBoost",
+  "models_evaluated": [
+    "Random Forest",
+    "XGBoost"
+  ],
+  "warning": "Use validation results for model selection; report 2017 test results once as final generalization estimate."
+}

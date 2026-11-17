@@ -23,3 +23,11 @@ Thumbs.db
 
 # IDE settings
 .vscode/
+
+# Backup files
+*.bak
+*.tmp
+*.old
+
+# Generated cache files
+**/__pycache__/

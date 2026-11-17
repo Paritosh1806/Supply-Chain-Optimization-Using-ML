@@ -1,0 +1,147 @@
+Model,Feature,Importance
+Random Forest,remainder__rolling_mean_14,0.33930425510564327
+Random Forest,remainder__rolling_mean_7,0.3342848022748524
+Random Forest,remainder__lag_7,0.2218774718196777
+Random Forest,remainder__rolling_mean_30,0.04079858309704137
+Random Forest,remainder__day_of_week,0.03278676878769625
+Random Forest,remainder__lag_1,0.012755356031063767
+Random Forest,remainder__is_weekend,0.005722756551617371
+Random Forest,remainder__day_of_year,0.003875762638099438
+Random Forest,remainder__day,0.002780911832671711
+Random Forest,remainder__week_of_year,0.0019693526375739855
+Random Forest,remainder__lag_30,0.0016016325302673513
+Random Forest,remainder__month,0.0011489931842415717
+Random Forest,remainder__year,0.00031219204632868626
+Random Forest,categorical__store_2,7.674361335903912e-05
+Random Forest,categorical__store_10,6.846345983342897e-05
+Random Forest,categorical__store_8,6.412890730313194e-05
+Random Forest,categorical__store_3,6.233272764606264e-05
+Random Forest,categorical__store_4,5.35946516568048e-05
+Random Forest,categorical__store_9,4.876860884718965e-05
+Random Forest,categorical__store_5,4.02593501989991e-05
+Random Forest,categorical__store_1,3.655710593701849e-05
+Random Forest,categorical__store_6,3.456286461542861e-05
+Random Forest,categorical__store_7,2.829648923123147e-05
+Random Forest,categorical__item_15,1.6774776406048467e-05
+Random Forest,categorical__item_18,1.4037689588680425e-05
+Random Forest,categorical__item_28,1.3951310928232016e-05
+Random Forest,categorical__item_31,1.0010434188683284e-05
+Random Forest,categorical__item_50,8.598458030766431e-06
+Random Forest,categorical__item_8,8.477850458428494e-06
+Random Forest,categorical__item_38,8.357731722687319e-06
+Random Forest,categorical__item_19,7.893906502543462e-06
+Random Forest,categorical__item_11,7.738340795795067e-06
+Random Forest,categorical__item_12,7.01602758960154e-06
+Random Forest,categorical__item_3,6.9784625597089645e-06
+Random Forest,categorical__item_5,6.945631080363415e-06
+Random Forest,categorical__item_45,6.815431120602171e-06
+Random Forest,categorical__item_25,6.7162535799394474e-06
+Random Forest,categorical__item_37,6.696584670157712e-06
+Random Forest,categorical__item_2,6.14276824488753e-06
+Random Forest,categorical__item_30,5.925456490275887e-06
+Random Forest,categorical__item_13,5.752728074236441e-06
+Random Forest,categorical__item_34,5.44724481482433e-06
+Random Forest,categorical__item_39,5.440915344839318e-06
+Random Forest,categorical__item_47,5.1369066769204605e-06
+Random Forest,categorical__item_16,4.913215376201006e-06
+Random Forest,categorical__item_42,4.8248861628363135e-06
+Random Forest,categorical__item_23,4.704749055375246e-06
+Random Forest,categorical__item_36,4.366717786172917e-06
+Random Forest,categorical__item_9,4.322562709311137e-06
+Random Forest,categorical__item_1,4.275224783822234e-06
+Random Forest,categorical__item_49,4.20800251634057e-06
+Random Forest,categorical__item_26,3.99759897194051e-06
+Random Forest,categorical__item_41,3.968536947656899e-06
+Random Forest,categorical__item_27,3.9331200087478406e-06
+Random Forest,categorical__item_22,3.913676406631627e-06
+Random Forest,categorical__item_29,3.833233346246052e-06
+Random Forest,categorical__item_20,3.69214569279601e-06
+Random Forest,categorical__item_43,3.634496268932723e-06
+Random Forest,categorical__item_35,3.622781027552705e-06
+Random Forest,categorical__item_4,3.5988970948443104e-06
+Random Forest,categorical__item_14,3.3053287757987493e-06
+Random Forest,categorical__item_21,3.188574074386813e-06
+Random Forest,categorical__item_40,3.0598131337451307e-06
+Random Forest,categorical__item_44,2.833966085960636e-06
+Random Forest,categorical__item_48,2.735651379617201e-06
+Random Forest,categorical__item_33,2.4730582063311195e-06
+Random Forest,categorical__item_7,2.3667130858655017e-06
+Random Forest,categorical__item_32,2.0649839589040355e-06
+Random Forest,categorical__item_10,2.0221932978454533e-06
+Random Forest,categorical__item_6,1.9336732543241718e-06
+Random Forest,categorical__item_24,1.872247348515619e-06
+Random Forest,categorical__item_46,1.4998474570956162e-06
+Random Forest,categorical__item_17,1.4328815148473334e-06
+XGBoost,remainder__rolling_mean_7,0.3235586881637573
+XGBoost,remainder__rolling_mean_14,0.31541088223457336
+XGBoost,remainder__lag_7,0.09715353697538376
+XGBoost,remainder__is_weekend,0.08172982931137085
+XGBoost,remainder__day_of_week,0.04089498519897461
+XGBoost,remainder__rolling_mean_30,0.031228145584464073
+XGBoost,remainder__lag_1,0.007141418289393187
+XGBoost,remainder__month,0.005009719170629978
+XGBoost,remainder__week_of_year,0.0035718537401407957
+XGBoost,remainder__day_of_year,0.0034878666047006845
+XGBoost,remainder__day,0.0031215869821608067
+XGBoost,categorical__item_50,0.0020442090462893248
+XGBoost,categorical__item_22,0.0019779130816459656
+XGBoost,categorical__item_35,0.0019595434423536062
+XGBoost,categorical__item_8,0.001927010715007782
+XGBoost,categorical__item_10,0.0019162552198395133
+XGBoost,categorical__item_46,0.0018704371759667993
+XGBoost,categorical__item_38,0.0018393534701317549
+XGBoost,categorical__item_36,0.0018375236541032791
+XGBoost,categorical__item_12,0.0018355384236201644
+XGBoost,categorical__item_29,0.0018240412464365363
+XGBoost,categorical__item_32,0.0018189535476267338
+XGBoost,categorical__item_33,0.0018136368598788977
+XGBoost,categorical__item_31,0.0018036870751529932
+XGBoost,categorical__item_24,0.0017771017737686634
+XGBoost,categorical__item_25,0.0017627716297283769
+XGBoost,remainder__lag_30,0.0017614130629226565
+XGBoost,categorical__item_7,0.0017490219324827194
+XGBoost,categorical__item_6,0.001743376487866044
+XGBoost,categorical__item_18,0.0016974399331957102
+XGBoost,categorical__item_15,0.0016847976949065924
+XGBoost,categorical__item_13,0.0016684362199157476
+XGBoost,categorical__store_9,0.0016377294668927789
+XGBoost,categorical__item_11,0.0016172411851584911
+XGBoost,categorical__store_2,0.001614524400793016
+XGBoost,categorical__item_14,0.0016141155501827598
+XGBoost,categorical__item_45,0.0016138037899509072
+XGBoost,categorical__store_4,0.0016120447544381022
+XGBoost,categorical__item_9,0.0016082096844911575
+XGBoost,categorical__store_3,0.0015777833759784698
+XGBoost,categorical__item_2,0.0015282214153558016
+XGBoost,categorical__item_28,0.0015201631467789412
+XGBoost,categorical__item_43,0.0014906368451192975
+XGBoost,categorical__store_1,0.0014853746397420764
+XGBoost,categorical__item_48,0.0014354989398270845
+XGBoost,remainder__year,0.0013954428723081946
+XGBoost,categorical__store_10,0.001391408033668995
+XGBoost,categorical__item_20,0.001330723986029625
+XGBoost,categorical__store_8,0.0013142175739631057
+XGBoost,categorical__store_6,0.0012929331278428435
+XGBoost,categorical__item_19,0.0012730453163385391
+XGBoost,categorical__item_30,0.0012674012687057257
+XGBoost,categorical__store_5,0.00124355498701334
+XGBoost,categorical__item_21,0.0012425007298588753
+XGBoost,categorical__item_26,0.0012259538052603602
+XGBoost,categorical__item_42,0.0011945465812459588
+XGBoost,categorical__store_7,0.0011623440077528358
+XGBoost,categorical__item_3,0.00113211281131953
+XGBoost,categorical__item_39,0.0011052535846829414
+XGBoost,categorical__item_23,0.0010987420100718737
+XGBoost,categorical__item_17,0.0010710261994972825
+XGBoost,categorical__item_27,0.0010478205513209105
+XGBoost,categorical__item_37,0.000976749463006854
+XGBoost,categorical__item_1,0.0008750598062761128
+XGBoost,categorical__item_5,0.0007973021129146218
+XGBoost,categorical__item_44,0.0007794304401613772
+XGBoost,categorical__item_34,0.0007724108872935176
+XGBoost,categorical__item_40,0.0007442287169396877
+XGBoost,categorical__item_49,0.0007281384314410388
+XGBoost,categorical__item_47,0.0007174290367402136
+XGBoost,categorical__item_16,0.000716317561455071
+XGBoost,categorical__item_41,0.0005797927733510733
+XGBoost,categorical__item_4,0.0005477715167216957
