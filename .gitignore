@@ -31,3 +31,5 @@ Thumbs.db
 
 # Generated cache files
 **/__pycache__/
+# Test cache
+.pytest_cache/
