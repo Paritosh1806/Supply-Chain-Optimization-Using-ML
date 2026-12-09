@@ -1,0 +1,769 @@
+\documentclass[12pt, a4paper]{report}
+
+% ==========================================
+%                  PACKAGES
+% ==========================================
+% NOTE: inputenc is generally not needed for LuaLaTeX/XeLaTeX.
+\usepackage[T1]{fontenc}
+\usepackage[final]{microtype} % Improves text justification
+
+% [demo] option allows compilation without actual image files. 
+% Remove [demo] when compiling with real images locally.
+\usepackage{graphicx}
+
+\usepackage[
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=3cm,        % Increased to accommodate raised footer
+  headheight=2.8cm,
+  headsep=0.5cm,
+  footskip=1.5cm     % Raised footer height
+]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{newtxtext, newtxmath} % Standard Times font
+\usepackage{eso-pic}   % For the page border
+\usepackage{tikz}      % For drawing the border
+\usepackage{fancyhdr}  % For headers/footers
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+
+% ==========================================
+%               CONFIGURATION
+% ==========================================
+
+% --- Colors ---
+\definecolor{mycustomblue}{RGB}{51, 102, 255}
+\definecolor{mybrown}{RGB}{130,57,7}
+\definecolor{maroon}{RGB}{128,0,0}
+\definecolor{mybrown2}{RGB}{148,70,4}
+
+% --- Hyperref Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdfauthor={},
+    pdftitle={Supply Chain Optimization Project Report}
+}
+
+% --- TOC/LOF/LOT Title Formatting ---
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\Huge\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+
+% --- Page Border Definition ---
+\newcommand\drawPageBorder{
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw [line width= 0.3pt, black]
+      ([xshift=32pt,yshift=25pt]current page.south west) rectangle
+      ([xshift=-25pt,yshift=-25pt]current page.north east);
+    \draw [line width= 3pt, black]
+      ([xshift=35pt,yshift=28pt]current page.south west) rectangle
+      ([xshift=-28pt,yshift=-28pt]current page.north east);
+  \end{tikzpicture}
+}
+
+% --- Header/Footer Logic ---
+
+% 1. Front Matter Style (Roman numerals, Footer only)
+\fancypagestyle{frontmatter}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage} % Center page number
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% 2. Main Content Style (Arabic numerals, Full Header/Footer)
+\fancypagestyle{maincontent}{
+  \fancyhf{}
+
+  \fancyhead[L]{Supply Chain Optimization}
+  % Updated image command for header logo with keepaspectratio
+  \fancyhead[R]{\includegraphics[height=1.2cm,keepaspectratio]{cmrit_logo.png}}
+
+  \fancyfoot[L]{Dept of AI\&DS, CMRIT}
+  \fancyfoot[C]{2026--2027}
+  \fancyfoot[R]{Page \thepage}
+
+  \renewcommand{\headrulewidth}{2pt}
+  \renewcommand{\footrulewidth}{2pt}
+
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+}
+
+% Patch \chapter to use chapterplain style
+\usepackage{etoolbox}
+
+% ==========================================
+%             DOCUMENT START
+% ==========================================
+\begin{document}
+
+% --- FRONT MATTER START ---
+% Enable border
+\AddToShipoutPictureBG{\drawPageBorder}
+
+% 1. TITLE PAGE (No Number)
+\begin{titlepage}
+    \centering
+    {\Large \textbf{VISVESVARAYA TECHNOLOGICAL UNIVERSITY}}\par
+    {\large Jnana Sangama, Belgaum-590018}\par
+    \vspace{1cm}
+    
+    % Restored VTU Logo
+    \includegraphics[width=0.2\textwidth]{vtu_logo.jpg}\par\vspace{0.5cm}
+    
+    \vspace{0.5cm}
+    {\color{mycustomblue}
+    {\large A PROJECT REPORT (BCD786) ON}\par
+    \vspace{0.5cm}
+    {\LARGE \textbf{"SUPPLY CHAIN OPTIMIZATION"}}\par}
+    \vspace{0.5cm}
+    {\large \textbf{Submitted in Partial fulfillment of the Requirements for the Degree of}}\par
+    {\large \textbf{Bachelor of Engineering in Artificial Intelligence and  \\Data Science}}\par
+    \vspace{0.5cm}
+    {\large By}\par
+    \vspace{0.5cm}
+    {\color{mybrown2}
+    {\large \textbf{Ganesh P (1CR25AD041)}}\par
+    \vspace{0.3cm}
+    {\large \textbf{Maanasa G B (1CR25AD057)}}\par
+    \vspace{0.2cm}
+    {\large \textbf{Paritosh S (1CR25AD072)}}\par}
+    \vspace{0.5cm}
+    {\color{mycustomblue}
+    {\large Under the Guidance of,}\par
+    \vspace{0.3cm}
+    {\large \textbf{Mr Abdul Ashiq O K}}\par
+    \vspace{0.3cm}
+    {\large Assistant Professor, Dept. of AI\&DS}\par}
+    \vspace{0.5cm}
+    
+    % Restored CMRIT Logo
+    \includegraphics[width=0.3\textwidth]{cmrit_logo.png}\par
+    
+    \vspace{0.3cm}
+    { \color{maroon} \textbf{DEPARTMENT OF ARTIFICIAL INTELLIGENCE \& DATA SCIENCE}}\par
+    \vspace{0.3cm}
+    {\large \textbf{CMR INSTITUTE OF TECHNOLOGY}}\par
+    \vspace{0.3cm}
+    {\large \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}\par
+\end{titlepage}
+
+% 2. CERTIFICATE (No Number)
+\clearpage
+
+\setlength{\footskip}{15mm} % Raise footer for roman numerals
+\pagenumbering{roman} % Switch to roman numerals (i, ii, iii)
+\setcounter{page}{2}
+
+ % Ensure no page number here
+\begin{center}
+    {\Large \textbf{CMR INSTITUTE OF TECHNOLOGY}}\par
+    \vspace{0.3cm}
+    {\large \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}\par
+    \vspace{0.3cm}
+    { \color{maroon} \textbf{DEPARTMENT OF ARTIFICIAL INTELLIGENCE \& DATA SCIENCE}}\par
+    \vspace{1cm}
+    
+\vspace{0.75 cm}
+    % Restored CMRIT Logo
+    \includegraphics[width=0.3\textwidth]{cmrit_logo.png}\par\vspace{1cm}
+    
+\vspace{0.75 cm}
+    {\Huge\bfseries {CERTIFICATE}}\par
+    \vspace{0.5cm}
+\end{center}
+\setlength{\parindent}{0pt}
+\large
+Certified that the project work entitled \textbf{``Supply Chain Optimization''} carried out by \textbf{Ganesh P, USN 1CR25AD041}, \textbf{Maanasa G B, USN 1CR25AD057}, \textbf{Paritosh S, USN 1CR25AD072}, bonafide students of CMR Institute of Technology, in partial fulfillment for the award of Bachelor of Engineering in Artificial Intelligence \& Data Science of the Visveswaraya Technological University, Belgaum during the year 2026-2027. It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the Report deposited in the departmental library. The project report has been approved as it satisfies the academic requirements in respect of Project work prescribed for the said Degree.
+
+\vspace{1.5cm}
+
+
+\begin{tabularx}{\textwidth}{ >{\centering}X >{\centering}X >{\centering\arraybackslash}X }
+\hrulefill & \hrulefill & \hrulefill \\
+\textbf{Mr Abdul Ashiq O K} & \textbf{Dr. Shanthi. M.B.} & \textbf{Dr. Sanjay Jain} \\
+ Assistant Professor & Professor \& HOD & Principal \\
+ Dept. of AI\&DS, & Dept. of AI\&DS, & CMRIT \\
+ CMRIT & CMRIT & \\
+\end{tabularx}
+
+
+
+
+\newpage
+
+% 3. DECLARATION (No Number)
+ % Ensure no page number here
+\begin{center}
+    {\Huge \bfseries {DECLARATION}}\par
+    \vspace{1cm}
+\end{center}
+\large
+We, the students of Artificial Intelligence \& Data Science, CMR Institute of Technology, Bangalore declare that the work entitled \textbf{``Supply Chain Optimization''} has been successfully completed under the guidance of \textbf{Mr Abdul Ashiq O K}, Artificial Intelligence \& Data Science Department, CMR Institute of Technology, Bangalore.
+
+\vspace{0.5cm}
+This dissertation work is submitted in partial fulfillment of the requirements for the award of Degree of Bachelor of Engineering in Artificial Intelligence \& Data Science during the academic year 2026-2027. Further, the matter embodied in the project report has not been submitted previously by anybody for the award of any degree or diploma to any university.
+
+\begin{flushleft}
+    Place: Bengaluru \\
+    Date: 
+\end{flushleft}
+
+\vspace{1cm}
+\begin{tabular}{p{0.6\linewidth} p{0.3\linewidth}}
+\textbf{Team Members} & \textbf{Signature} \\[1em]
+Ganesh P (1CR25AD041) & \hrulefill \\[2em]
+Maanasa G B (1CR25AD057) & \hrulefill \\[2em]
+Paritosh S (1CR25AD072) & \hrulefill \\
+\end{tabular}
+
+\newpage
+
+% --- START ROMAN NUMERALS HERE ---
+% Adjust footer position specifically for front matter to "raise" roman numerals
+ % Start at 'i'
+\pagestyle{frontmatter} % Use footer-only style
+
+% 4. ABSTRACT
+\begin{center}
+    {\huge\bfseries ABSTRACT}
+\end{center}
+\vspace{1cm}
+This project applies machine learning to historical store--item sales to support demand forecasting and inventory planning. The workflow includes data preparation, exploratory data analysis, time-based feature engineering, Random Forest and XGBoost modelling, quantitative evaluation and forecast-informed reorder planning.
+
+In the recorded validation comparison, XGBoost achieved MAE 6.0689, RMSE 7.9242 and $R^2$ 0.9322, compared with Random Forest values of 6.2345, 8.1443 and 0.9284 respectively. These are recorded results from the supplied project report, not an independently rerun benchmark.
+
+Stage~7 recursively generates short-horizon forecasts and an editable inventory-parameter template. Reorder-point estimates combine forecast demand over the supplier lead-time window with a safety-stock buffer based on recent demand variability. Recommended order quantity remains blank until current stock is entered. Real stock and supplier inputs are required before operational replenishment recommendations can be used. Automated purchasing, delivery routing and verified cost savings are not claimed.
+
+\noindent\textbf{Keywords:} supply chain, demand forecasting, XGBoost, Random Forest, inventory planning.
+
+\newpage
+
+% 5. ACKNOWLEDGEMENT
+\begin{center}
+    {\huge\bfseries ACKNOWLEDGEMENT}
+\end{center}
+\vspace{1cm}
+We take this opportunity to express our sincere gratitude and respect to CMR Institute of Technology, Bengaluru, for providing us a platform to pursue our studies. We have great pleasure in expressing our deep sense of gratitude to \textbf{Dr. Sanjay Jain}, Principal, and \textbf{Dr. Shanthi M.B.}, Professor and Head, Department of Artificial Intelligence \& Data Science, for their constant encouragement and support.
+\\
+
+We consider it a privilege to express our sincere gratitude to our guide, \textbf{Mr Abdul Ashiq O K}, Assistant Professor, Dept. of AI\&DS, for their valuable guidance throughout the project. We also extend our thanks to all the faculty members of the Department of Artificial Intelligence \& Data Science who directly or indirectly encouraged us.
+\\
+
+Finally, we would like to thank our parents and friends for all the moral support they have given us during the completion of this work.
+
+
+\newpage
+
+% 6. TOC, LOF, LOT
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+% 7. ABBREVIATIONS
+\begin{center}
+    \Huge\bfseries
+    LIST OF ABBREVIATIONS
+\end{center}
+\addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
+\vspace{1cm}
+
+    \begin{tabular}{ll}
+        \textbf{ML} & Machine Learning \\
+        \textbf{EDA} & Exploratory Data Analysis \\
+        \textbf{RF} & Random Forest \\
+        \textbf{XGBoost} & Extreme Gradient Boosting \\
+        \textbf{MAE} & Mean Absolute Error \\
+        \textbf{RMSE} & Root Mean Squared Error \\
+        \textbf{$R^2$} & Coefficient of Determination \\
+        \textbf{CSV} & Comma-Separated Values \\
+        \textbf{ERP} & Enterprise Resource Planning \\
+        \textbf{API} & Application Programming Interface \\
+        \textbf{UAT} & User Acceptance Testing \\
+    \end{tabular}
+
+\newpage
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{Supply Chain Optimization}
+  \fancyhead[R]{\includegraphics[height=1.2cm]{cmrit_logo.png}}
+  \fancyfoot[L]{Dept of AI\&DS, CMRIT}
+  \fancyfoot[C]{2026--2027}
+  \fancyfoot[R]{Page \thepage}
+  \renewcommand{\headrulewidth}{2pt}
+  \renewcommand{\footrulewidth}{2pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{%
+    \color{mybrown}%
+    \leaders\hrule height 4pt\hfill
+  }%
+}
+}
+% ==========================================
+%           MAIN CONTENT STARTS
+% ==========================================
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptername\ \thechapter}
+  {10pt}
+  {\Huge}
+  
+\titlespacing*{\chapter}
+  {0pt}
+  {0pt}   % This WILL work now
+  {30pt}
+% Remove Page Border for Main Content
+\ClearShipoutPictureBG
+
+% Switch to 'maincontent' style: Arabic Numerals, Full Headers
+% Restore original footskip for main content so it matches previous layout
+\setlength{\footskip}{1cm} 
+\pagestyle{maincontent} 
+\pagenumbering{arabic} % Switch to 1, 2, 3...
+\setcounter{page}{1} % Reset to Page 1
+
+\chapter{INTRODUCTION}
+Supply chains must maintain product availability while controlling excess inventory. Demand varies across products, stores and time, making manual replenishment planning difficult. This project, \textit{Supply Chain Optimization: Machine Learning-Based Demand Forecasting and Inventory Decision Support}, uses historical store--item sales to estimate near-term demand and support more consistent inventory decisions. The work covers seven stages: problem definition, objectives and scope, data preparation, exploratory data analysis, model development, evaluation and forecast-based inventory support.
+
+\section{Problem Statement}
+How can historical store--item sales be used to forecast near-term demand and provide useful inventory replenishment signals? The project addresses this question by preparing chronological sales records, engineering temporal predictors, comparing Random Forest and XGBoost, and translating demand estimates into reorder-point support. Forecasting is the core modelling task; full supply-chain cost optimization and delivery-route optimization are outside the implemented scope described in the supplied project report.
+
+\section{Objectives}
+\begin{itemize}
+\item Prepare and analyse historical sales records at the store--item level.
+\item Engineer calendar, lag and rolling-demand features.
+\item Develop and compare Random Forest and XGBoost models using chronological data splits.
+\item Evaluate predictions using mean absolute error (MAE), root mean squared error (RMSE) and the coefficient of determination ($R^2$).
+\item Generate short-horizon future demand estimates and inventory-planning outputs.
+\item Keep current stock and supplier lead-time inputs explicit before recommending operational replenishment.
+\end{itemize}
+
+\section{Relevance of the Problem}
+Demand forecasts can help planners anticipate requirements rather than relying only on recent observations or manual judgement. Store--item forecasts provide a basis for comparing expected demand with available inventory. However, predictive accuracy alone does not establish reduced stockouts, lower costs or improved service levels. Such operational benefits must be evaluated with actual inventory and supplier data.
+
+\section{Technology Stack}
+\begin{itemize}
+\item \textbf{Programming language:} Python; Python 3.11 is recommended in the supplied report for environment compatibility.
+\item \textbf{Data preparation and analysis:} pandas and NumPy.
+\item \textbf{Machine learning:} scikit-learn for the Random Forest workflow and evaluation utilities, and XGBoost for gradient-boosted tree modelling.
+\item \textbf{Model persistence:} Joblib and saved model artefacts.
+\item \textbf{Inputs and outputs:} Historical sales CSV records, evaluation summaries, forecasts and an editable inventory-parameter template.
+\end{itemize}
+A dashboard, API, live database or ERP connection is a future enhancement, not a verified existing interface.
+
+\section{Project Scope and Stages}
+\begin{table}[htbp]
+\centering\small
+\caption{Project stages and their purpose}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|X|}\hline
+\textbf{Stage} & \textbf{Key work}\\\hline
+1. Problem definition & Frame demand uncertainty and inventory planning as a forecasting task.\\\hline
+2. Objectives and scope & Define model comparison and replenishment decision support.\\\hline
+3. Data preparation & Prepare sales records and create temporal features.\\\hline
+4. Exploratory analysis & Examine time trends and store--item differences.\\\hline
+5. Model development & Train Random Forest and XGBoost chronologically.\\\hline
+6. Evaluation & Compare MAE, RMSE and $R^2$.\\\hline
+7. Optimization support & Generate forecasts and estimate reorder points using editable inventory inputs.\\\hline
+\end{tabularx}
+\end{table}
+The dataset includes date, store, item and sales fields. It does not inherently provide live stock on hand, supplier lead times, purchase costs, warehouse capacity or delivery coordinates. These inputs must be obtained separately wherever the decision process requires them.
+
+\chapter{LITERATURE SURVEY}
+The supplied report identifies two research papers and three software-documentation resources. This chapter discusses those five references in relation to the project rather than presenting the documentation resources as additional research papers. No external experimental results are inferred from these references.
+
+\section{Random Forests}
+Breiman's \textit{Random Forests} (2001) is the methodological reference for the Random Forest model used in the project \cite{breiman2001}. Random Forest provides a tree-ensemble comparison model for the engineered store--item demand predictors. Its role here is to establish a recorded comparison against XGBoost using the same reported evaluation metrics. The project's measured values are discussed in Chapter~5, not attributed to the original paper.
+
+\section{XGBoost: A Scalable Tree Boosting System}
+Chen and Guestrin's \textit{XGBoost: A Scalable Tree Boosting System} (2016) is the research reference for the XGBoost approach \cite{chen2016}. The project uses XGBoost as a candidate demand-prediction model and as the saved model for Stage~7 forecasting. The supplied validation comparison favours XGBoost over Random Forest, but does not establish superiority on other datasets or operational settings.
+
+\section{scikit-learn Documentation}
+The scikit-learn documentation is the software reference for the Python machine-learning workflow and evaluation tools \cite{sklearn}. In this project, its relevance includes the Random Forest implementation and the interpretation of MAE, RMSE and $R^2$. Chronological separation of training and validation data remains essential when evaluating temporal observations.
+
+\section{XGBoost Documentation}
+The XGBoost documentation is the implementation reference for the project's boosted-tree workflow \cite{xgbdocs}. A saved model must receive predictors with the same meanings, ordering and preprocessing conventions used during training. Package compatibility should be checked before loading model artefacts or generating forecasts.
+
+\section{pandas Documentation}
+The pandas documentation supports date parsing, sorting, grouping, lag construction and rolling-demand calculations \cite{pandasdocs}. These operations are central to preparing one time series per store--item pair. Stage~7 date-property warnings are noted in the supplied report, which recommends using \texttt{day\_of\_week} and \texttt{day\_of\_year}.
+
+\section{Synthesis and Project Positioning}
+The project combines established tree-based predictors with temporal feature engineering and a separate inventory decision-support stage. Its contribution is the end-to-end project workflow and the recorded model comparison, not a new forecasting algorithm. The supplied evidence does not include a comprehensive literature benchmark, an independent replication or a verified cost-minimization experiment.
+
+\chapter{PROPOSED MODEL}
+\section{Architecture Design}
+The workflow separates historical data preparation, feature engineering, model development, evaluation and decision support. The forecasting stage estimates demand; the inventory stage combines those estimates with user-supplied operational parameters.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,text width=10.8cm,minimum height=0.85cm,font=\small}]
+\node (a) at (0,0) {Historical sales CSV: date, store, item, sales};
+\node (b) at (0,-1.3) {Data validation and chronological store--item preparation};
+\node (c) at (0,-2.6) {Calendar, lag and rolling-demand feature engineering};
+\node (d) at (0,-3.9) {Random Forest and XGBoost development; chronological validation};
+\node (e) at (0,-5.2) {MAE, RMSE and $R^2$ comparison; saved model artefacts};
+\node (f) at (0,-6.5) {Stage 7: recursive XGBoost forecasts and inventory template};
+\node (g) at (0,-7.8) {Planner supplies stock and lead time; reviews reorder-point support};
+\draw[->,thick] (a)--(b);\draw[->,thick] (b)--(c);\draw[->,thick] (c)--(d);\draw[->,thick] (d)--(e);\draw[->,thick] (e)--(f);\draw[->,thick] (f)--(g);
+\end{tikzpicture}
+\caption{Supply-chain demand forecasting and inventory-support architecture}
+\label{fig:arch}
+\end{figure}
+\clearpage
+\section{Use Case Design}
+The primary actor is the analyst or inventory planner operating the project scripts. The design does not imply that a graphical interface has been deployed.
+\begin{itemize}
+\item \textbf{Provide historical data:} Supply sales records with the required identifiers and target.
+\item \textbf{Prepare and explore data:} Inspect quality, time patterns and store--item differences.
+\item \textbf{Train and compare models:} Develop Random Forest and XGBoost and inspect validation metrics.
+\item \textbf{Generate demand forecasts:} Use the saved XGBoost model with updated temporal features.
+\item \textbf{Enter inventory parameters:} Provide current stock and supplier lead times in the editable template.
+\item \textbf{Review planning outputs:} Inspect forecast demand and reorder-point estimates before making an operational decision.
+\end{itemize}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small}]
+\node (u) at (0,0) {Analyst / inventory planner};
+\node (a) at (-3,-1.6) {Provide sales data};
+\node (b) at (3,-1.6) {Prepare and explore data};
+\node (c) at (-3,-3.1) {Compare forecasting models};
+\node (d) at (3,-3.1) {Generate demand forecasts};
+\node (e) at (-3,-4.6) {Enter stock and lead time};
+\node (f) at (3,-4.6) {Review replenishment signals};
+\draw (u)--(a);\draw (u)--(b);\draw (u)--(c);\draw (u)--(d);\draw (u)--(e);\draw (u)--(f);
+\end{tikzpicture}
+\caption{Analyst and planner interactions with the project workflow}\label{fig:usecase}
+\end{figure}
+
+\section{System Flow Design}
+\begin{enumerate}
+\item Load the CSV and parse the date field consistently.
+\item Sort observations chronologically within each store--item series.
+\item Derive calendar indicators, lagged demand and rolling-demand statistics.
+\item Separate training and validation periods chronologically.
+\item Develop Random Forest and XGBoost models and compare validation metrics.
+\item Load the saved XGBoost model for short-horizon recursive forecasting.
+\item Update lag and rolling features as forecasts progress, then aggregate forecast demand.
+\item Create the editable inventory-parameter template and estimate reorder points.
+\item Leave the recommended order quantity blank until current stock is entered; obtain all other operational inputs needed for the decision.
+\end{enumerate}
+\begin{figure}[htbp]\centering
+\fbox{\parbox{0.85\textwidth}{\centering
+Historical sales $\longrightarrow$ validation and preparation\\[0.3cm]
+$\downarrow$\\[0.2cm]
+Temporal features $\longrightarrow$ chronological model comparison\\[0.3cm]
+$\downarrow$\\[0.2cm]
+Saved XGBoost $\longrightarrow$ recursive future demand forecasts\\[0.3cm]
+$\downarrow$\\[0.2cm]
+Forecast aggregation + inventory parameters\\[0.3cm]
+$\downarrow$\\[0.2cm]
+Reorder-point estimate and planner review}}
+\caption{End-to-end processing flow}\label{fig:flow}
+\end{figure}
+
+\chapter{IMPLEMENTATION}
+\section{Dataset and Preparation}
+The input contains \texttt{date}, \texttt{store}, \texttt{item} and \texttt{sales}. Each store--item combination forms a daily demand series. The source PDF does not specify the dataset provider, row count, number of stores or items, exact date coverage, or train--validation boundary; those quantities are therefore not asserted here.
+\begin{table}[htbp]\centering\small
+\caption{Input and engineered feature groups}\label{tab:features}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|p{4.8cm}|X|}\hline
+\textbf{Group}&\textbf{Examples}&\textbf{Purpose}\\\hline
+Identifiers & date, store, item & Identify each time series.\\\hline
+Target & sales & Daily demand to predict.\\\hline
+Calendar & Day, week and year indicators & Represent recurring time patterns.\\\hline
+Lag demand & \texttt{lag\_1}, \texttt{lag\_7}, \texttt{lag\_30} & Capture previous demand.\\\hline
+Rolling demand & \texttt{rolling\_mean\_7/14/30} & Summarise recent demand.\\\hline
+\end{tabularx}
+\end{table}
+Dates are parsed consistently and observations are sorted within each store--item pair before feature creation. Required implementation checks include handling incomplete history and ensuring that features for a prediction use only observations available before that prediction time. A chronological split alone does not prove that every engineered feature is free from leakage; this must also be checked in the scripts.
+
+\section{Exploratory Data Analysis}
+EDA examines total sales over time, differences in store and item demand levels, recurring calendar patterns and relationships among historical-demand features. The analysis is intended to guide feature engineering and expose data-quality issues. The supplied PDF provides analysis questions rather than charts or numerical EDA findings. Consequently, no unverified seasonal peaks, correlation coefficients or anomaly counts are presented as observed results.
+
+\section{Model Development}
+Random Forest and XGBoost are developed using chronological training and validation periods. The predictors combine store--item information with calendar, lag and rolling-demand features; sales is the prediction target. Saved model artefacts support evaluation and later forecasting. Exact hyperparameters, random seeds and tuning procedures are not included in the supplied PDF and are not reconstructed as facts.
+
+\section{Stage 6: Evaluation}
+Predictions for the held-out period are compared using:
+\begin{align}
+\mathrm{MAE} &= \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|,\\
+\mathrm{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2},\\
+R^2 &= 1-\frac{\sum_{i=1}^{n}(y_i-\hat y_i)^2}{\sum_{i=1}^{n}(y_i-\bar y)^2}.
+\end{align}
+Here $y_i$ is observed sales, $\hat y_i$ is predicted sales, $\bar y$ is mean observed sales and $n$ is the number of evaluated observations. Lower MAE and RMSE are better; higher $R^2$ is better. Stage~6 outputs include a metric comparison, held-out predictions when the evaluation script completes, and feature importance where supported by the saved model pipeline.
+
+\section{Stage 7: Forecast and Inventory Support}
+Stage~7 recursively generates short-horizon forecasts for store--item combinations using the saved XGBoost model. Lag and rolling features are updated as the forecast moves forward. The outputs include demand forecasts, aggregated forecast demand and an editable inventory-parameter template.
+
+Conceptually, the reorder-point calculation described in the source report is:
+\begin{equation}
+\text{Reorder point} = \text{Forecast demand during supplier lead time} + \text{Estimated safety stock}.
+\end{equation}
+The safety-stock buffer is based on recent demand variability. The PDF does not provide an exact safety-stock equation, service-level factor or default lead time, so no particular numerical policy is claimed. Recommended order quantity remains blank until current stock is supplied. Actual stock and supplier lead-time inputs are required before treating the planning output as an operational recommendation. The system does not automatically place purchase orders or optimize delivery routes.
+
+\section{Runtime Environment}
+The project uses Python with compatible NumPy, pandas, scikit-learn, Joblib and XGBoost packages. The supplied report records compatibility problems involving Python 3.15 alpha and a NumPy import failure, and recommends Python 3.11. Stage~7 date-property warnings can be addressed using \texttt{day\_of\_week} and \texttt{day\_of\_year}. These are reported setup observations, not claims that the environment has been re-tested during report preparation.
+
+\chapter{RESULTS AND DISCUSSION}
+\section{Recorded Validation Comparison}
+\begin{table}[htbp]\centering
+\caption{Recorded validation performance from the supplied project report}\label{tab:performance}
+\begin{tabular}{|l|r|r|r|}\hline
+\textbf{Model} & \textbf{MAE} & \textbf{RMSE} & \boldmath$R^2$\\\hline
+XGBoost & 6.0689 & 7.9242 & 0.9322\\\hline
+Random Forest & 6.2345 & 8.1443 & 0.9284\\\hline
+\end{tabular}
+\end{table}
+XGBoost is the leading model in the supplied comparison because it has lower MAE and RMSE and higher $R^2$ than Random Forest. These are recorded validation results from the source PDF, not a newly executed benchmark or independently reproduced evaluation. $R^2$ should not be described as classification accuracy.
+
+\section{Interpretation of the Results}
+The metrics support selecting XGBoost for the forecast-generation stage within the reported comparison. They do not alone establish how performance changes across individual stores, items or forecast horizons. The supplied PDF does not include a baseline forecast, residual charts, confidence intervals or repeated backtests, so statistical significance and broad generalization are not asserted.
+
+\section{Forecast and Planning Outputs}
+Stage~7 extends the forecasting workflow into planning by generating short-horizon store--item demand estimates and an editable parameter template. The estimated reorder point combines lead-time demand and a variability-based safety buffer. Leaving order quantity blank until stock is entered prevents the report from implying that an unsupported purchase quantity has been established.
+
+\section{Limitations}
+\begin{itemize}
+\item Forecast reliability depends on the quality and coverage of historical sales.
+\item Current stock and supplier lead time are necessary for useful replenishment recommendations.
+\item Purchase costs, warehouse constraints and delivery coordinates are not part of the supplied dataset description.
+\item A recursive forecasting workflow requires careful feature updates; the supplied PDF does not quantify multi-step forecast degradation.
+\item Cost savings, stockout reduction, live deployment and automated replenishment have not been verified by the supplied evidence.
+\end{itemize}
+
+\chapter{TESTING}
+The supplied PDF describes checks that should be performed and records environment issues; it does not provide a completed test log. This chapter therefore sets out the relevant verification plan without presenting unexecuted checks as passed tests.
+
+\section{Unit Testing}
+\begin{itemize}
+\item Verify required CSV fields, date parsing and numerical sales values.
+\item Check chronological sorting within each store--item pair.
+\item Check lag and rolling-feature construction on small, manually inspectable series, including insufficient-history cases.
+\item Confirm that predictor names and order match those expected by the saved model.
+\item Validate MAE, RMSE and $R^2$ calculations on known example inputs.
+\item Confirm that missing current stock does not produce an unsupported order quantity.
+\end{itemize}
+
+\section{Integration Testing}
+The end-to-end checks should cover loading prepared data, loading both saved models, generating predictions, producing evaluation outputs and running the forecast stage. Forecast dates must follow the historical period, and recursive features should use the intended prior observations or earlier forecasts. Output-file creation, store--item identifiers and forecast aggregation should be checked together. No completed integration-test pass count is supplied.
+
+\section{User Acceptance Testing}
+An analyst or inventory planner should verify that forecasts and parameter fields are understandable and that operational assumptions remain visible. Acceptance criteria include identifiable store--item outputs, editable stock and lead-time fields, traceable reorder-point inputs and no claim of automatic purchasing or routing. The source PDF does not document participant numbers, survey scores or completed user trials; none are asserted here.
+
+\section{Performance Testing}
+Performance checks should measure training, model loading and forecast-generation time, along with memory use under a documented dataset size, machine configuration and package environment. The supplied PDF contains no measured runtime, throughput or memory benchmark. Predictive performance is represented separately by the recorded validation metrics in Table~\ref{tab:performance}.
+
+\section{Compatibility and Reproducibility Checks}
+The recorded Python 3.15 alpha and NumPy import problems motivate the recommended Python 3.11 environment. A final reproducible evaluation should record the package versions, data source and date coverage, chronological split, feature definitions, model settings and generated outputs. The evaluation scripts should be rerun before submission, and the reported metrics updated if the final generated results differ.
+\begin{table}[htbp]\centering\small
+\caption{Verification evidence available in the supplied PDF}
+\begin{tabularx}{\textwidth}{|p{4cm}|X|}\hline
+\textbf{Area} & \textbf{Evidence status}\\\hline
+Model metric comparison & Recorded MAE, RMSE and $R^2$ supplied for both models.\\\hline
+Environment setup & Python and NumPy compatibility issues reported; Python 3.11 recommended.\\\hline
+Unit and integration tests & Checks described; completed execution logs not supplied.\\\hline
+User acceptance and runtime & No participant study or measured runtime benchmark supplied.\\\hline
+Operational replenishment & Requires actual stock and supplier inputs; live validation not supplied.\\\hline
+\end{tabularx}
+\end{table}
+\newpage
+\chapter{DASHBOARD IMPLEMENTATION}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{01_Main_Dashboard.png}
+  \caption{Overview of the Dashboard}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{02_Sales_Chart.png}
+  \caption{Sales chart}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{03_Inventory_Summary.png}
+  \caption{Inventory Summary}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{21_Forecast_Chart.png}
+  \caption{Forecast Chart}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{22_Forecast_Summary.png}
+  \caption{Forecast Summary}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{31_Stock_Details.png}
+  \caption{Stock Details}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{32_Stock_Projection.png}
+  \caption{Stock Projection}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{33_Stockout_Risk.png}
+  \caption{Stockout Risk}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{41_Inventory_Summary.png}
+  \caption{Inventory Summary}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{51_Route_Summary.png}
+  \caption{Route Summary}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{52_Route_Map.png}
+  \caption{Route Map}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{53_Route_Details.png}
+  \caption{Route Details}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{54_Vehicle_Assignments.png}
+  \caption{Vehicle Assignment}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{61_Model_Metrics.png}
+  \caption{Model Metrics}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{62_Model_Comparison.png}
+  \caption{Model Comparison}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{63_Feature_Importance.png}
+  \caption{Feature Importance}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{64_Performance_Charts.png}
+  \caption{Performance Charts}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{81_Project_Workflow.png}
+  \caption{Project Workflow}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{82_Historical_Data_Features.png}
+  \caption{Historical Data Features}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{83_XGBoost_Forecasting.png}
+  \caption{XGBoost Forecasting}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{84_Inventory_Route_Planning.png}
+  \caption{Inventory Route Planning}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{85_Delivery_planning.png}
+  \caption{Delivery Planning}
+  \label{fig:usecase}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{86_Features.png}
+  \caption{Features}
+  \label{fig:usecase}
+\end{figure}
+
+\chapter{CONCLUSION AND FUTURE SCOPE}
+\section{Conclusion}
+The project demonstrates a machine-learning workflow for store--item demand forecasting and basic inventory decision support. It combines historical sales preparation, exploratory analysis, temporal feature engineering, Random Forest and XGBoost modelling, quantitative evaluation and forecast-informed reorder-point estimation. In the supplied validation comparison, XGBoost achieves MAE 6.0689, RMSE 7.9242 and $R^2$ 0.9322, outperforming the recorded Random Forest values on all three metrics.
+
+Stage~7 translates demand estimates into short-horizon forecasts and an editable inventory-planning template. Its practical value depends on reliable current-stock and supplier lead-time inputs. The work should therefore be understood as forecasting and decision support, rather than a verified automated replenishment or full supply-chain optimization platform.
+
+\section{Future Scope}
+\begin{itemize}
+\item Connect forecasts to live ERP or inventory data.
+\item Incorporate purchase costs, target service levels and capacity constraints.
+\item Monitor forecasting errors and retrain models periodically.
+\item Provide forecasts and reorder alerts through a dashboard or API.
+\item Validate replenishment decisions using real inventory and supplier records before enabling automation.
+\end{itemize}
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{9}
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2016.
+\bibitem{breiman2001} L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol. 45, pp. 5--32, 2001.
+\bibitem{sklearn} scikit-learn documentation. \url{https://scikit-learn.org/stable/}
+\bibitem{xgbdocs} XGBoost documentation. \url{https://xgboost.readthedocs.io/}
+\bibitem{pandasdocs} pandas documentation. \url{https://pandas.pydata.org/docs/}
+\end{thebibliography}
+\end{document}
